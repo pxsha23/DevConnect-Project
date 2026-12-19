@@ -51,6 +51,8 @@ npm run build && npm start
 
 Express serves the built React app and the API from one port, so it deploys as a single web service (for example Render, with a MongoDB Atlas URI in `MONGODB_URI`).
 
+For step-by-step Render, Vercel frontend + Render API, and MongoDB Atlas deployment instructions, see the [deployment guide](./docs/deployment.md).
+
 ## Slow and failing source: how to see each state
 
 Open "Demo controls for reviewers" on the page. Load each time window once in Normal mode first.
