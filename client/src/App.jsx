@@ -27,6 +27,15 @@ export default function App() {
   const clear = () => { setMinMag(2.5); setQuery(""); };
   const filteredText = [minMag > 2.5 && `Magnitude ${minMag}+`, query && `place “${query}”`].filter(Boolean).join(" and ");
   const { strongest, topRegion } = useMemo(() => summarize(quakes), [quakes]);
+  const sourceState = status === "loading" ? "loading"
+    : status === "error" ? "error"
+      : data?.stale ? "stale" : "ready";
+  const sourceLabel = {
+    loading: "Checking USGS",
+    error: "Feed unavailable",
+    stale: "Saved data",
+    ready: "USGS feed",
+  }[sourceState];
 
   return (
     <>
@@ -44,7 +53,9 @@ export default function App() {
             <a href="#events">Earthquakes</a>
             <a href="#about">About data</a>
           </nav>
-          <div className="source-status"><span aria-hidden="true" />USGS data</div>
+          <div className={`source-status source-status--${sourceState}`} role="status" aria-live="polite">
+            <span aria-hidden="true" />{sourceLabel}
+          </div>
         </div>
       </header>
 
@@ -57,7 +68,15 @@ export default function App() {
           </div>
           <div className="coverage" aria-label="Showing USGS earthquakes magnitude 2.5 and above">
             <span className="coverage-mark" aria-hidden="true">M</span>
-            <span><strong>Magnitude 2.5+</strong><small>USGS global feed</small></span>
+            <span>
+              <strong>Magnitude 2.5+</strong>
+              <small>USGS global feed</small>
+              {status === "ready" && !data.stale && (
+                <small className="coverage-update">
+                  Updated {new Date(data.fetchedAt).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit", timeZoneName: "short" })}
+                </small>
+              )}
+            </span>
           </div>
         </section>
         <Controls v={{ window: win, minMag, query, sort }} set={{ window: setWindow, minMag: setMinMag, query: setQuery, sort: setSort }}
@@ -94,6 +113,13 @@ export default function App() {
                       <p>Magnitude and frequency in your selected window</p>
                     </div>
                     <Charts quakes={quakes} />
+                    <aside className="data-note">
+                      <span className="data-note-icon" aria-hidden="true">i</span>
+                      <div>
+                        <p className="section-kicker">READING THE DATA</p>
+                        <p><strong>These are reported events, not a forecast.</strong> USGS coverage varies by region; counts describe what was detected at magnitude 2.5 and above, not total seismic activity or local risk.</p>
+                      </div>
+                    </aside>
                   </section>
                   <section className="panel-section event-section" id="events" aria-labelledby="events-title">
                     <div className="section-heading">
@@ -110,10 +136,39 @@ export default function App() {
       </main>
 
       <footer className="site-footer" id="about">
-        <div className="wrap footer-inner">
-          <span className="footer-brand">Quake</span>
-          <p>Data from the USGS Earthquake Hazards Program. Counts reflect detected and reported events, not total seismic activity.</p>
-          <a href="https://earthquake.usgs.gov/" target="_blank" rel="noreferrer">About USGS data <span aria-hidden="true">↗</span></a>
+        <div className="wrap footer-grid">
+          <section className="footer-about" aria-labelledby="footer-brand-name">
+            <a className="footer-brand" href="#overview" id="footer-brand-name">
+              <span className="footer-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32"><path d="M4 17h6l3-8 5 15 3-9 2 2h5" /></svg>
+              </span>
+              <span>Quake</span>
+            </a>
+            <p className="footer-tagline">Earthquake data, made easier to understand.</p>
+            <span className="footer-coverage">USGS global feed <span aria-hidden="true">·</span> magnitude 2.5+</span>
+          </section>
+
+          <nav className="footer-nav" aria-label="Footer navigation">
+            <h2>Explore</h2>
+            <a href="#overview">Overview</a>
+            <a href="#filters">Filters</a>
+            <a href="#results">Earthquake results</a>
+          </nav>
+
+          <section className="footer-data" aria-labelledby="footer-data-title">
+            <h2 id="footer-data-title">About the data</h2>
+            <p>Events are detected and reported by the USGS. Coverage varies by region and values may be revised. These counts are not a forecast or a measure of local risk.</p>
+            <a href="https://earthquake.usgs.gov/" target="_blank" rel="noreferrer">
+              Visit the USGS Earthquake Hazards Program <span aria-hidden="true">↗</span>
+            </a>
+          </section>
+        </div>
+        <div className="footer-bottom">
+          <div className="wrap footer-bottom-inner">
+            <span>© {new Date().getFullYear()} Quake</span>
+            <span className="footer-disclaimer">An independent learning project · not affiliated with the USGS</span>
+            <a href="#overview">Back to top <span aria-hidden="true">↑</span></a>
+          </div>
         </div>
       </footer>
       <QuakeDialog quake={open} onClose={() => setOpen(null)} />
