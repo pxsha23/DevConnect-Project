@@ -81,13 +81,14 @@ Supported: what USGS has detected and reported at magnitude 2.5 or above in the 
 
 - **Server proxy plus cache instead of calling USGS from the browser.** Costs an extra server and database to run; gains graceful degradation and one place to handle timeouts.
 - **Hand-written SVG charts instead of a chart library.** Less flexible, but smaller, and each chart carries a text summary for screen readers.
+- **Custom filter menus instead of browser-native dropdowns.** The options can include helpful descriptions while keeping the controls visually consistent across browsers.
 - **Native `<dialog>`** for event details: focus trapping and Esc come from the browser; Esc or Close dismisses it and focus returns to the event you opened.
 - **Magnitude is shown as a number, a word and a colour**, never colour alone.
 - **Fixed 5 minute cache lifetime.** Fresh enough for a feed that updates about every minute, and kind to USGS.
 
 ## Accessibility
 
-Every control is keyboard-operable with visible focus, there is a skip link, results are announced through a live region, and the layout has no sideways scrolling at 320px.
+Every control is keyboard-operable with visible focus. The custom dropdowns support arrow keys, Home/End, Enter/Space, Escape and type-to-select. There is a skip link, results are announced through a live region, and the layout has no sideways scrolling at 320px.
 
 ## Out of scope
 
