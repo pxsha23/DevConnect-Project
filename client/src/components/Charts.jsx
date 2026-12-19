@@ -31,7 +31,8 @@ function Bars({ items, label, description, summary, variant }) {
           const y = top + plotH - bh;
           return (
             <g key={it.k}>
-              <rect x={x} y={y} width={barW} height={bh} rx={Math.min(5, barW / 2)} className={`bar ${variant}`} />
+              <rect x={x} y={y} width={barW} height={bh} rx={Math.min(5, barW / 2)} className={`bar ${variant}`}
+                style={{ animationDelay: `${Math.min(i, 12) * 35}ms` }} />
               {it.n > 0 && <text x={left + i * bw + bw / 2} y={y - 5} textAnchor="middle" className="chart-value">{it.n}</text>}
               <text x={left + i * bw + bw / 2} y={h - 13} textAnchor="middle" className="chart-tick">{it.k}</text>
             </g>
