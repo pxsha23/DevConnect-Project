@@ -2,7 +2,11 @@
 
 A MERN app that makes recent earthquakes easier to understand than the raw USGS feed: filter by time window, magnitude and place, see how strong and how frequent quakes were, and open any event for details.
 
-**Demo:** Not deployed yet. Follow the local run instructions below.
+Live demo: https://dev-connect-project-blond.vercel.app
+
+The API runs on Render's free tier, so the first load after a quiet period may fail or be slow. Wait about a minute and try again.
+
+See the [decision record](docs/decisions.md).
 
 ## The question it answers
 
