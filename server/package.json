@@ -2,6 +2,7 @@
   "name": "quake-lens-server",
   "type": "module",
   "scripts": {
+    "test": "node --test",
     "dev": "node --watch index.js",
     "start": "node index.js"
   },
