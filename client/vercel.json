@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://devconnect-project-6vn3.onrender.com/api/:path*"
+    }
+  ]
+}
