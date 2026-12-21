@@ -96,6 +96,10 @@ Supported: what USGS has detected and reported at magnitude 2.5 or above in the 
 
 Every control is keyboard-operable with visible focus. The custom dropdowns support arrow keys, Home/End, Enter/Space, Escape and type-to-select. There is a skip link, results are announced through a live region, and the layout has no sideways scrolling at 320px.
 
+## AI assistance
+
+AI assistance was used during development, including UI refinements, deployment documentation, and saved-data fallback tests.
+
 ## Out of scope
 
 No map, no accounts, no push alerts, no data older than 30 days. Only the saved-data fallback has automated tests (`npm test --prefix server`). Tested by hand in one browser; not yet tested with a screen reader.
