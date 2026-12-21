@@ -98,4 +98,4 @@ Every control is keyboard-operable with visible focus. The custom dropdowns supp
 
 ## Out of scope
 
-No map, no accounts, no push alerts, no data older than 30 days, no automated tests yet. Tested by hand in one browser; not yet tested with a screen reader.
+No map, no accounts, no push alerts, no data older than 30 days. Only the saved-data fallback has automated tests (`npm test --prefix server`). Tested by hand in one browser; not yet tested with a screen reader.
